@@ -1,13 +1,19 @@
 import { Given, When, Then } from '@cucumber/cucumber';
 import { expect } from '@playwright/test';
-
+import { chromium } from 'playwright';
+import POManager from '../../PageObjects/POManager.js';
 
 
 
 Given('A login to ecommerce website with valid {string} and {string}', { timeout: 100 * 1000 },
     async function (username, password) {
         // Write code here that turns the phrase above into concrete actions
+        const isCI = process.env.CI === 'true';
+        this.browser = await chromium.launch({ headless: isCI });
+        this.context = await this.browser.newContext();
+        this.page = await this.context.newPage();
         this.username = username;
+        this.poManager = new POManager(this.page);
         const loginPage = this.poManager.getLoginPage();
         await loginPage.LandingPage();
         await loginPage.Login(username, password);
@@ -49,6 +55,10 @@ Then('Verify order is placed successfully and order id is generated',
     });
 
 Given('A login to ecommerce website with  {string} and {string}', async function (username, password) {
+    const isCI = process.env.CI === 'true';
+    this.browser = await chromium.launch({ headless: isCI });
+    this.context = await this.browser.newContext();
+    this.page = await this.context.newPage();
     const user = this.page.locator('#username');
     const pass = this.page.locator("#password");
     const signIn = this.page.locator("#signInBtn");
@@ -63,4 +73,6 @@ Given('A login to ecommerce website with  {string} and {string}', async function
 Then('Verify Error in given', async function () {
     console.log(await this.page.locator("[style*='block']").textContent());
     await expect(this.page.locator("[style*='block']")).toHaveText("Incorrect username/password.");
+    await this.browser.close();
+    await this.context.close();
 });         
