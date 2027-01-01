@@ -1,0 +1,10 @@
+Token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2OWQyNzAwN2Y4NmJhNTFhNjU0OGRjMzkiLCJ1c2VyRW1haWwiOiJhbnNoaWthd0BnbWFpbC5jb20iLCJ1c2VyTW9iaWxlIjo0MzIzNTQzNjQ2LCJ1c2VyUm9sZSI6ImN1c3RvbWVyIiwiaWF0IjoxNzk4NjgxODYyLCJleHAiOjE4MzAyMzk0NjJ9.LVpakLbQXKYfr3wYclINGV8KgNc-f1VfYJlqI5fy-40
+Order Response: {
+  orders: [ '6b35b506e8731b32700592b2' ],
+  productOrderId: [ '6960eae1c941646b7a8b3ed3' ],
+  message: 'Order Placed Successfully'
+}
+Order ID: 6b35b506e8731b32700592b2
+Checking row 1: 6b35b506e8731b32700592b2
+✓ Order ID found: 6b35b506e8731b32700592b2
+✓ Clicked View button for Order ID: 6b35b506e8731b32700592b2
