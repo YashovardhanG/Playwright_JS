@@ -1,0 +1,23 @@
+stages:
+  - test
+
+variables:
+  NODE_ENV: "test"
+
+test:
+  stage: test
+  image: node:20
+  before_script:
+    - cd FirstTest
+    - npm ci
+    - npx playwright install --with-deps chromium
+  script:
+    - npm run cucumber
+  artifacts:
+    when: on_failure
+    paths:
+      - FirstTest/screenshots/
+      - FirstTest/test-results/
+    expire_in: 1 week
+  tags:
+    - docker
