@@ -10,7 +10,7 @@ Feature: Ecommerce Validation
     Examples:
      |username         |password          | productName        |
      |anshika@gmail.com|Iamking@000       | ADIDAS ORIGINAL    |
-     |anshikaw@gmail.com|Learning@830$3mK3| IPHONE 13 PRO      |
+     |anshikaw@gmail.com|Learning@830$3mK3| ZARA COAT 3        |
      |anshikaw@gmail.com|Learning@830$3mK3| ADIDAS ORIGINAL        |
     
 
